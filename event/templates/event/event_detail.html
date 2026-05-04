@@ -1,0 +1,33 @@
+{% extends 'event/base.html' %}
+
+{% block title %}{{ event.title }} - Event Details{% endblock %}
+
+{% block content %}
+<div class="event-detail">
+    {% if event.image %}
+        <img src="{{ event.image.url }}" alt="{{ event.title }}" class="event-image">
+    {% endif %}
+    <h1>{{ event.title }}</h1>
+    <p>{{ event.description }}</p>
+    <p><strong>Date:</strong> {{ event.date }}</p>
+    <p><strong>Time:</strong> {{ event.time }}</p>
+    <p><strong>Location:</strong> {{ event.location }}</p>
+    <p><strong>Price:</strong> ${{ event.price }}</p>
+
+    {% if user.is_authenticated %}
+        {% if user_booked %}
+            <form method="post" action="{% url 'cancel_booking' event.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Cancel Booking</button>
+            </form>
+        {% else %}
+            <form method="post" action="{% url 'book_event' event.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-success">Book Event</button>
+            </form>
+        {% endif %}
+    {% else %}
+        <p>Please <a href="{% url 'login' %}">login</a> to book this event.</p>
+    {% endif %}
+</div>
+{% endblock %}

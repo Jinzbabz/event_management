@@ -1,0 +1,24 @@
+{% extends 'event/base.html' %}
+
+{% block title %}Home - Event Management{% endblock %}
+
+{% block content %}
+<h1>Upcoming Events</h1>
+<div class="events-grid">
+    {% for event in events %}
+    <div class="event-card">
+        {% if event.image %}
+            <img src="{{ event.image.url }}" alt="{{ event.title }}">
+        {% endif %}
+        <h3>{{ event.title }}</h3>
+        <p>{{ event.description|truncatechars:100 }}</p>
+        <p><strong>Date:</strong> {{ event.date }} at {{ event.time }}</p>
+        <p><strong>Location:</strong> {{ event.location }}</p>
+        <p><strong>Price:</strong> ${{ event.price }}</p>
+        <a href="{% url 'event_detail' event.id %}" class="btn btn-primary">View Details</a>
+    </div>
+    {% empty %}
+    <p>No events available.</p>
+    {% endfor %}
+</div>
+{% endblock %}

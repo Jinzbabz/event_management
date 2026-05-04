@@ -1,0 +1,31 @@
+{% extends 'event/base.html' %}
+
+{% block title %}Manage Bookings{% endblock %}
+
+{% block content %}
+<h1>Manage Bookings</h1>
+{% if bookings %}
+<table class="table">
+    <thead>
+        <tr>
+            <th>User</th>
+            <th>Event</th>
+            <th>Status</th>
+            <th>Booking Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for booking in bookings %}
+        <tr>
+            <td>{{ booking.user.username }}</td>
+            <td>{{ booking.event.title }}</td>
+            <td>{{ booking.get_status_display }}</td>
+            <td>{{ booking.booking_date }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No bookings found.</p>
+{% endif %}
+{% endblock %}

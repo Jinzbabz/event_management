@@ -1,0 +1,35 @@
+{% extends 'event/base.html' %}
+
+{% block title %}Manage Events{% endblock %}
+
+{% block content %}
+<h1>Manage Events</h1>
+<a href="{% url 'add_event' %}" class="btn btn-primary">Add New Event</a>
+{% if events %}
+<table class="table">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Date</th>
+            <th>Location</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for event in events %}
+        <tr>
+            <td>{{ event.title }}</td>
+            <td>{{ event.date }}</td>
+            <td>{{ event.location }}</td>
+            <td>
+                <a href="{% url 'edit_event' event.id %}" class="btn btn-secondary">Edit</a>
+                <a href="{% url 'delete_event' event.id %}" class="btn btn-danger">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No events found.</p>
+{% endif %}
+{% endblock %}
